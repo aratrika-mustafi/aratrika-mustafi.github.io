@@ -1,0 +1,44 @@
+/* Shared foundations. Use theme.css for the editable design settings. */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { margin: 0; }
+img, video { display: block; max-width: 100%; height: auto; }
+button, input { font: inherit; }
+a { text-underline-offset: .2em; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; left: 1rem; top: -100px; z-index: 20; background: #fff; padding: .7rem 1rem; }
+.skip-link:focus { top: 1rem; }
+.prose { overflow-wrap: anywhere; }
+.prose > :first-child { margin-top: 0; }
+.prose > :last-child { margin-bottom: 0; }
+.prose p { margin: 0 0 1.1em; }
+.prose li { margin: .4em 0; }
+.prose img { border-radius: 5px; margin: 1.5rem 0; }
+.prose h2 { margin: 2rem 0 1rem; }
+.prose h3 { margin: 1.5rem 0 .8rem; }
+.prose blockquote { margin: 1.5rem 0; padding-left: 1.2rem; border-left: 3px solid var(--line); color: var(--muted); }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; margin: 1.5rem 0; }
+th, td { padding: .6rem .85rem; border: 1px solid var(--line); text-align: left; }
+pre { max-width: 100%; overflow-x: auto; padding: 1rem; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; font-size: .875rem; line-height: 1.6; }
+code { font-family: Consolas, 'Liberation Mono', monospace; font-size: .92em; }
+.prose :not(pre) > code { padding: .1em .25em; background: var(--soft); border-radius: 2px; }
+.video-embed, .video-frame { position: relative; aspect-ratio: 16 / 9; margin: 1.5rem 0; }
+.video-embed iframe, .video-frame iframe { width: 100%; height: 100%; border: 0; }
+iframe { max-width: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  .site-header, .skip-link, .menu-toggle { display: none !important; }
+  body { background: white !important; }
+  .container { width: 100% !important; }
+  .home-shell, .page-shell, .article-shell { padding-top: 0 !important; }
+  .portrait { max-height: 220px; object-fit: contain !important; }
+  a { color: var(--accent) !important; }
+}
+.media-embed { margin: 1.5rem 0; }
+.media-embed video { width: 100%; }
+.media-embed iframe.video-frame { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; }
+.media-embed figcaption { font-size: .875rem; color: var(--muted); margin-top: .6rem; }
+.blog-entry { padding: 24px 0; border-bottom: 1px solid var(--line); }
